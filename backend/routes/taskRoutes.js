@@ -1,0 +1,1 @@
+const express=require('express');const router=express.Router();const protect=require('../middleware/authMiddleware');const c=require('../controllers/taskController');router.use(protect);router.route('/').get(c.getAllTasks).post(c.createTask);router.route('/:id').get(c.getTask).put(c.updateTask).patch(c.updateTask).delete(c.deleteTask);module.exports=router;

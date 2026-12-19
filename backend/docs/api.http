@@ -1,0 +1,26 @@
+@baseUrl = http://127.0.0.1:3001
+@taskId = paste-id-from-create-response
+
+### Create (201)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{"title":"Prepare CSE230 project","description":"Walk through the REST API","isCompleted":false,"dueDate":"2027-01-15T09:00:00.000Z"}
+
+### Read all (200)
+GET {{baseUrl}}/api/tasks
+
+### Filter completed (200)
+GET {{baseUrl}}/api/tasks?completed=true
+
+### Read one (200; missing resource returns 404)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### Update (PATCH 200; PUT is also supported)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{"isCompleted":true,"description":"Walkthrough complete"}
+
+### Delete (204)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
